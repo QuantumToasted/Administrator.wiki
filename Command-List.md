@@ -1,13 +1,15 @@
 ## Utility
 |Command|Summary|Usage|
 |---|---|---|
-|`!!lookingtoplay`<br>`!!ltp`|Toggle "Looking to Play" status on yourself. This role is mentionable and lasts as long as you specify, up to and defaulting to the guild's maximum allowed time.<br>To remove the role from yourself early, simply use the command again.|`!!ltp`|
+|`!!lookingtoplay`<br>`!!ltp`|Toggle "Looking to Play" status on yourself. This role is mentionable and lasts as long as many hours you specify (default 2), up to the guild's maximum allowed time.<br>To remove the role from yourself early, simply use the command again.|`!!ltp`|
 |`!!getadmin`<br>|Get a link to invite the bot to your server.|`!!getadmin`|
 |`!!stats`<br>|Get bot stats, including uptime, guilds, and other information.|`!!stats`|
 |`!!getinvite`<br>`!!invite`<br>`!!inv`|Get the server invite.|`!!invite`|
 |`!!emotes`<br>`!!em`|Show the guild's custom emotes.|`!!emotes`|
 |`!!avatar`<br>`!!av`|Get a user's avatar. Defaults to yourself.|`!!av`<br>`!!av @SomeUser`|
-|`!!help`<br>`!!h`|Get DMed a list of commands or get help for an individual command.|`!!h !!phrase`<br>`!!h`|
+|`!!help`<br>`!!h`|Get DMed a help message, or get help for an individual command.|`!!h !!phrase`<br>`!!help`|
+|`!!modules`<br>|Get a list of available modules.|`!!modules`|
+|`!!commands`<br>`!!cmds`|Get a list of commands for a specific module.|`!!commands Utility`|
 |`!!suggest`<br>|Make a suggestion. Add an image link anywhere to have it automatically embedded.|`!!suggest Ban all mods.`<br>`!!suggest Make this the server icon: https://i.imgur.com/vnQEfqA.jpg`|
 |`!!suggestions`<br>|Display a list of suggestions. The default sort order is **newest**.|`!!suggestions top`<br>`!!suggestions`|
 |`!!suggestion`<br>|Approve or deny a suggestion by message ID, or show a suggestion by ID.|`!!suggestion approve 1234567890`<br>`!!suggestion deny 1234567890`<br>`!!suggestion 5`|
@@ -45,8 +47,8 @@
 |`!!muterole`<br>|Gets or sets this guild's mute role. Users who are muted with !!mute will have this role applied to them.|`!!muterole Silenced`|
 |`!!lookingtoplayrole`<br>`!!ltprole`|Gets or sets this guild's looking to play role. Users who use !!ltp will gain this role.|`!!ltprole Looking to Play`|
 |`!!lookingtoplayhours`<br>`!!ltphours`|Gets or sets this guild's maximum looking to play hours. To disable, simply supply a 0 for the timeout.|`!!ltphours 6`|
-|`!!upvotearrow`<br>|Gets or sets this guild's upvote arrow. Suggestions and the !!vote command utilize this emote. Defaults to ⬆.⬇|`!!upvotearrow ⬆`|
-|`!!downvotearrow`<br>|Gets or sets this guild's upvote arrow. Suggestions and the !! vote command utilize this emote. Defaults to .|`!!downvote arrow `|
+|`!!upvotearrow`<br>|Gets or sets this guild's upvote arrow. Suggestions and the !!vote command utilize this emote. Defaults to ⬆.|`!!upvotearrow ⬆`|
+|`!!downvotearrow`<br>|Gets or sets this guild's upvote arrow. Suggestions and the !! vote command utilize this emote. Defaults to ⬇.|`!!downvote arrow `|
 |`!!verboseerrors`<br>`!!ve`|Gets or sets this guild's error display mode.<br>`true` will show all command errors except "Unknown command.".<br>`false` will only show pre-defined errors from within the command.|`!!ve true`|
 |`!!greetusers`<br>|Gets or sets this guild's greeting mode.<br>`true` will greet users if the guild has its greeting channel set up.<br>`false` will disable greeting users.|`!!greetusers true`|
 |`!!greetmessage`<br>`!!greetmsg`|Gets or sets this guild's greet message. Supports TOML embeds.<br>You may use `{user}` to mention the user you are greeting.|`!!greetmsg Welcome to the server, {user}!`|
@@ -66,6 +68,7 @@
 |`!!roll`<br>|Roll some dice.|`!!roll 1d20 + 5 + 1d6`|
 |`!!big`<br>|Blow up an emote.|`!!big :MedGrin:`|
 |`!!choose`<br>|Choose from a list of things, separated by `;`.|`!!choose eat;sleep`|
+|`!!randomtip`<br>`!!tip`|Get a random TF2 class tip. You may supply a class name to get a tip for that class.|`!!tip`<br>`!!tip scout`|
 |`!!rate`<br>|Rate something out of 10.|`!!rate having a gf`|
 |`!!8ball`<br>`!!8`|Ask the Magic 8-ball a question.|`!!8ball will I die tomorrow?`|
 ## Administration
