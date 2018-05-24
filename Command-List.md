@@ -41,7 +41,7 @@
 ## GuildConfig
 |Command|Summary|Usage|
 |---|---|---|
-|`!!permrole`<br>|Gets or sets this guild's permrole. The permrole is needed for many administrative commands.<br>Setting the permrole requires **Administrator** permissions.|`!!permrole Admin`|
+|`!!permrole`<br>|Gets or sets this guild's permrole. The permrole is needed for many administrative commands.<br>Setting the permrole requires **Administrator** permissions or guild ownership.|`!!permrole Admin`|
 |`!!showguildconfig`<br>`!!showgc`<br>`!!sgc`|Displays all bot configuration settings for this guild.|`!!showguildconfig`|
 |`!!invitecode`<br>|Gets or sets the guild's invite code. Using !!invite will grab this code and create a link that users can share to invite others.|`!!invitecode 08bddQ`|
 |`!!muterole`<br>|Gets or sets this guild's mute role. Users who are muted with !!mute will have this role applied to them.|`!!muterole Silenced`|
@@ -63,6 +63,7 @@
 ## Fun
 |Command|Summary|Usage|
 |---|---|---|
+|`!!respects`<br>|Show global respects stats.|`!!respects`|
 |`!!crosstalk`<br>|Start or join a crosstalk call.<br>If no calls are found, starts an empty call and waits for another channel to connect.<br>You may supply the `-c` flag to generate a code that you can use to connect to your call directly.<br>Using a code is optional, omitting a code for the command will simply find the first available call.<br>You may supply a given code to automatically connect to that specific call. See **Usage** for examples.|`!!crosstalk`<br>`!!crosstalk -c`<br>`!!crosstalk 1b5dft61`|
 |`!!vote`<br>|Start a vote in the current channel. Attach an image or image link to have the bot display the image in the embed.|`!!vote Ban all mods.`|
 |`!!roll`<br>|Roll some dice.|`!!roll 1d20 + 5 + 1d6`|
