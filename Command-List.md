@@ -1,130 +1,327 @@
-## Utility
-|Command|Summary|Usage|
-|---|---|---|
-|`!!commandcooldown`<br>`!!cmdcd`|Add a custom cooldown for a command.|`!!cmdcd xpstats 1m`|
-|`!!removecommandcooldown`<br>`!!removecmdcd`|Remove a custom cooldown for a command.|`!!removecmdcd xpstats`|
-|`!!lookingtoplaydms`<br>`!!ltpdms`|Modify your Looking to Play DM preferences.<br>Specify no arguments to view your current preferences.<br>Disabling this will cause the bot to no longer DM you when a Looking to Play role expires.|`!!ltpdms`<br>`!!ltpdms disable`|
-|`!!lookingtoplay`<br>`!!ltp`|Toggle "Looking to Play" status on yourself for a duration.<br>This role lasts as long as you specify (up to the guild's maximum allowed time).<br>To remove the role from yourself early, simply use the command with no time specified.|`!!ltp 2h`<br>`!!ltp`|
-|`!!say`|Send a message in a specified channel (defaults to the current channel).<br>Supports TOML embeds.|`!!say #somechannel no u`<br>`!!say no memes`|
-|`!!edit`|Edit a message created by the bot by channel and message ID.<br>Supports TOML embeds.|`!!edit #somechannel 0123456789 haha my message is edited!`|
-|`!!mentionrole`|Mention a role in the current channel.<br>If the role is not already mentionable, it will be temporarily made mentionable.|`!!mentionrole Some Role`|
-|`!!remindme`<br>`!!remind`<br>`!!remind me`|Set a reminder for yourself. Limited to 5 per user, minimum of 1 minute duration.<br><br>*Note: You must be able to receive DMs from the bot to be notified when a reminder expires.*|`!!remind 1h do dishes or something.`|
-|`!!reminders`|Display a list of reminders for yourself.|`!!reminders`|
-|`!!removereminder`<br>`!!remindrm`|Remove one of your reminders by ID.|`!!remindrm 3`|
-## Suggestions
-|Command|Summary|Usage|
-|---|---|---|
-|`!!suggest`|Create a suggestion for the guild. Requires the suggestion channel to be set up.<br>You may attach an image to your message to have it embedded into the suggestion.|`!!suggest delete #somedeadchannel pls`|
-|`!!suggestionremove`<br>`!!suggestionrem`|Remove a suggestion by ID.<br>If in a guild, removes another's suggestion.<br>If in DMs, removes only your own suggestion.|`!!suggestionrem 1`|
-|`!!approvesuggestion`<br>`!!approve`|Approve a suggestion by ID with an optional reason.|`!!approve 5`<br>`!!approve 10 we'll have to work on implementing this.`|
-|`!!denysuggestion`<br>`!!deny`|Deny a suggestion by ID with an optional reason.|`!!deny 5`<br>`!!deny 10 STOP SUGGESTING THIS`|
-|`!!suggestiondms`|Enable or disable the bot's DM to you when you make a suggestion.|`!!suggestiondms disable`|
-## ReactionRoles
-|Command|Summary|Usage|
-|---|---|---|
-|`!!addreactionrole`<br>`!!addrr`<br>`!!arr`|Add a reaction role listener for this guild by channel, message, emote, and role.<br>Maximum 25 per guild.|`!!arr #somechannel 0123456789 🤔 Thinker`|
-|`!!getreactionroles`<br>`!!getrr`<br>`!!grr`|Get a list of reaction roles for this guild.<br><br>*Note: grrrrrrrrrrrrrrrrrrrrrr*|`!!grr`|
-|`!!removereactionrole`<br>`!!removerr`<br>`!!rrr`|Remove a reaction role by ID.|`!!rrr 5`|
-## Profile
-|Command|Summary|Usage|
-|---|---|---|
-|`!!xpstats`<br>`!!xp`|Show guild and global XP stats for a user. Defaults to yourself if no user is specified.<br><br>*Note: If used in DMs, only global XP will be displayed.*|`!!xp`<br>`!!xp @SomeUser`|
-|`!!xpbackgrounds`<br>`!!xpbgs`|Get the current count of XP backgrounds.|`!!xpbackgrounds`|
-|`!!xpbackground`<br>`!!xpbg`|Preview an XP background by number.<br>Supply no arguments to show a random XP background.|`!!xpbackgrounds`|
-|`!!setbackground`<br>`!!setbg`|Change your XP background.<br>Use `!!xpbackgrounds` to view the available backgrounds.<br><br>*Note: A value of 0 will cycle randomly through all backgrounds.*|`!!setbg 5`|
-|`!!setinfo`|Set your profile's info text. Will be trimmed to 75 characters.|`!!setinfo don't look at me, i'm hideous`|
-|`!!levelupnotifications`<br>`!!levelup`|Modify your level up notification preferences.<br>Supply no arguments to view your current settings.<br>You can choose any (space-separated) combination of the below, or simply use `none` to disable them entirely.<br>```None, Reaction, Channel, DM```<br><br>*Note: Level up notification settings (except for DM) must adhere to the guild's settings and may not show for you if they are disabled.*|`!!levelup none`<br>`!!levelup dm reaction`<br>`!!levelup channel`|
-|`!!globalleaderboard`<br>`!!glb`|Show the current global XP leaderboard. Supply a page number to view more (default: 1).|`!!glb`<br>`!!glb 2`|
-|`!!leaderboard`<br>`!!lb`|Show the current guild XP leaderboard. Supply a page number to view more (default: 1).|`!!lb`<br>`!!lb 2`|
-## Phrases
-|Command|Summary|Usage|
-|---|---|---|
-|`!!addphrase`<br>`!!setphrase`|Add your own personal phrase.<br>Messages sent in this guild containing this phrase will increment its stats.|`!!addphrase haha yes`|
-|`!!removephrase`<br>`!!remphrase`|Remove your personal phrase and all data.<br>Moderators can remove another user's phrase by mentioning them after the command.|`!!remphrase`<br>`!!removephrase @SomeUser`|
-|`!!phrasestats`<br>`!!phrase`|Show phrase data for a user's phrase.<br>Defaults to yourself if no user is specified.|`!!phrase`<br>`!!phrase @SomeUser`|
-|`!!searchphrase`<br>`!!sphrase`|Search for a phrase by name and return the closest five matches.|`!!sphrase haha yes`|
-## Permissions
-|Command|Summary|Usage|
-|---|---|---|
-|`!!addcommandpermission`<br>`!!addcmdperm`<br>`!!acp`|Add a permission to the permission list for a command.<br>You can set a permission for the guild, a role, a channel, or a user.<br>See **Usage** for examples.<br><br>*Note: Permissions always check the most recently added permission when checking if a command can be used.*|`!!acp commandName disable @SomeUser`<br>`!!acp commandName enable #somechannel`<br>`!!acp commandName disable Some Role`<br>`!!acp commandName enable`|
-|`!!addmodulepermission`<br>`!!addmodperm`<br>`!!amp`|Add a permission to the permission list for a module.<br>You can set a permission for the guild, a role, a channel, or a user.<br>See **Usage** for examples.<br><br>*Note: Permissions always check the most recently added permission when checking if a command can be used.*|`!!amp moduleName disable @SomeUser`<br>`!!amp moduleName enable #somechannel`<br>`!!amp moduleName disable Some Role`<br>`!!amp moduleName enable`|
-|`!!removepermission`<br>`!!removeperm`<br>`!!rp`|Remove a permission from the permission list by ID, or removes the last permission if no ID is specified.|`!!rp 10`<br>`!!rp`|
-|`!!listpermissions`<br>`!!listperms`<br>`!!lp`|List the current permission list (20 per page). Supply a page number to view additional permissions.|`!!lp`|
-## Moderation
-|Command|Summary|Usage|
-|---|---|---|
-|`!!ban`<br>`!!b`|Ban a user with a supplied reason.|`!!ban @SomeUser Your behavior is toxic.`|
-|`!!unban`|Unban a user by user ID.|`!!unban 0123456789`|
-|`!!hackban`|Ban a user by user ID, with a supplied reason.<br><br>*Note: this command will not work on members in the guild.*|`!!hackban 0123456789 Circumventing punishment is not allowed.`|
-|`!!softban`<br>`!!sb`|Softban a user with an optional reason.<br><br>*Note: A softban is just a ban+unban, which will prune messages.*|`!!sb @SomeUser Be a considerate human being.`|
-|`!!kick`<br>`!!k`|Kick a user with a supplied reason.|`!!kick @SomeUser Get out.`|
-|`!!mute`|Mute a user. You may specify just a reason (for a permanent mute), or a duration and reason.<br>You may use `!!mute @SomeUser #somechannel` to mute them from a guild channel or category.<br><br>*Note: Mutes over 24 hours (including permanent mutes) may be appealed. Single channel mutes will not generate an appeal/case.*|`!!mute @SomeUser stop spamming.`<br>`!!mute @SomeUser 1h Shut up.`|
-|`!!unmute`|Unmutes a muted user.<br>You may use `!!unmute @SomeUser #somechannel` to unmute them from a guild channel or category (if they are already muted).|`!!unmute @SomeUser`|
-|`!!warn`|Warns a user with a specified reason.<br>If a user accumulates warnings, they will automatically be punished.<br>See the command `!!warnpunish` for more information.|`!!warn @SomeUser don't spam.`|
-|`!!showwarnings`<br>`!!warnings`|Show warnings given to a specific user.|`!!warnings @SomeUser`|
-|`!!warnpunishlist`<br>`!!warnpl`|View the current warning punishment list.|`!!warnpl`|
-|`!!warnpunish`<br>`!!warnp`|Set a particular punishment type for a certain number of warnings.<br>Supported types are: `Mute`, `Kick`, `Softban`, `Ban`<br>You may specify no type to remove the warning punishment for that warning count.<br><br>*Note: When specifying a mute, you may specify a duration for the mute, or it will default to being permanent.*|`!!warnp 2 mute 1h`<br>`!!warnp 3 kick`<br>`!!warnp 5`|
-|`!!prune`<br>`!!purge`<br>`!!delet`|Delete some messages in the current channel.<br><br>Supply no arguments to delete the bot's last 20 messages.<br>Supply a number to delete the last `x` messages.<br>Supply a user to delete the last 10 messages they sent.<br>Supply a user and a number to delete the last `x` messages they sent.|`!!prune`<br>`!!prune 50`<br>`!!prune @SomeUser`<br>`!!prune @SomeUser 50`|
-|`!!revoke`|Revoke a ban or mute by ID.|`!!revoke 123`|
-|`!!punishmentcase`<br>`!!case`|Show information about a given punishment case by ID.|`!!case 1234`|
-|`!!punishments`<br>`!!cases`|Show a list of punishment cases, ordered by most recent first.<br>Supply a page number to view additional cases (defaults to the first page).|`!!cases 5`|
-|`!!addreason`<br>`!!reason`|Supply a reason for a punishment that does not have one.|`!!reason 1234 Don't spam.`|
-|`!!appeal`|Appeal a ban or mute by ID with a supplied appeal message.<br><br>*Note: This command can only be used in bot DMs.*|`!!appeal 123 I apologize for my behavior.`|
+## Aliases
+Management of custom command aliases.
+|Command|Description|
+|---|---|
+|`!!alias <alias> <command...>`<br>`!!alias create <alias> <command...>`|Creates a custom alias for a command.<br>`alias`: The name of the custom alias you are creating.<br>`command`: The full name of the command you are creating an alias for.|
+|`!!alias list`|Lists all currently created custom command aliases.|
+|`!!alias remove <alias...>`<br>`!!alias rem <alias...>`<br>`!!alias rm <alias...>`|Removes a specified custom command alias.<br>`alias`: The name of the custom alias you are removing.|
+## Backpack
+Provides various information from backpack.tf.
+|Command|Description|
+|---|---|
+|`!!backpack <user...>`<br>`!!backpack profile <user...>`<br>`!!backpack info <user...>`<br>`!!bp <user...>`<br>`!!bp profile <user...>`<br>`!!bp info <user...>`|Gets a user's basic backpack.tf profile information, if they have any.<br>`user`: The Steam profile link or SteamID64 of the user you wish to view information for.|
+|`!!backpack bans <user...>`<br>`!!bp bans <user...>`|Get detailed Steam and backpack.tf site ban information about a user, if they have either.<br>`user`: The Steam profile link or SteamID64 of the user you wish to view ban information for.|
+|`!!backpack convert <amount> <type>`<br>`!!bp convert <amount> <type>`|Convert a certain amount of one currency to another.<br>`amount`: The amount of currency to convert.<br>`type`: The type of currency. Can be Ref, Keys, Buds, CraftHats.|
+|`!!backpack pricecheck <options...>`<br>`!!backpack price <options...>`<br>`!!bp pricecheck <options...>`<br>`!!bp price <options...>`|Attempts to get a price check for a specific TF2 item on backpack.tf.<br>`options`: Options to use when searching for items. Use `--help` for a list of options.|
+## Channels
+Management of text, voice, and category channels in your server.
+|Command|Description|
+|---|---|
+|`!!channel [channel...]`<br>`!!channel info [channel...]`|Provides basic information about a channel in your server.<br>`channel`: The channel you wish to view information for. Defaults to the current text channel if no channel is provided. **(optional)**|
+|`!!channel clone <oldChannel> [newName...]`<br>`!!channel copy <oldChannel> [newName...]`|Clones an existing channel, including its permissions and position.<br>`oldChannel`: The channel you wish to clone.<br>`newName`: The name of the new channel. Defaults to the name of the channel being clone. **(optional)**|
+|`!!channel rename <channel> <newName...>`|Renames an existing channel.<br>`channel`: The channel you wish to rename.<br>`newName`: The new name of the channel.|
+|`!!channel delete <channel...>`|Deletes an existing channel.<br>`channel`: The channel you wish to delete.|
+|`!!channel slowmode [channel]`|Shows the current slowmode setting, if any, of a specific text channel.<br>`channel`: The channel you wish to view the slowmode for. Defaults to the current channel if no channel is provided. **(optional)**|
+|`!!channel slowmode <duration> [channel]`|Updates the slowmode for a specific text channel.<br>`duration`: The duration of time per message for the slowmode.<br>`channel`: The channel you wish to modify slowmode for. Defaults to the current channel if no channel is provided. **(optional)**|
+|`!!channel create text <name...>`<br>`!!channel create voice <name...>`<br>`!!channel create category <name...>`|Creates a new text, voice, or category channel.<br>`name`: The name of the channel you wish to create.|
+|`!!channel log`|View currently logged events as well as the channel(s) they are logged in.|
+|`!!channel log disable`|Disables all logging events that were enabled in the current channel.|
+|`!!channel log ban`<br>`!!channel log bans`|Logs users being banned to the current channel.|
+|`!!channel log kick`<br>`!!channel log kicks`|Logs users being kicked to the current channel.|
+|`!!channel log mute`<br>`!!channel log mutes`|Logs users being muted via the bot to the current channel.|
+|`!!channel log warning`<br>`!!channel log warnings`<br>`!!channel log warn`<br>`!!channel log warns`|Logs users being warned via the bot to the current channel.|
+|`!!channel log revoke`|Logs users having punishments revoked to the current channel.|
+|`!!channel log appeals`<br>`!!channel log appeal`|Logs users appealing punishments to the current channel.|
+|`!!channel log messageupdate`|Logs messages being updated to the current channel.|
+|`!!channel log messagedelete`|Logs messages being deleted to the current channel.|
+|`!!channel log join`<br>`!!channel log joins`<br>`!!channel log joined`|Logs users joining the server to the current channel.|
+|`!!channel log leave`<br>`!!channel log left`|Logs leaving the server to the current channel.|
+|`!!channel log usernames`<br>`!!channel log username`|Logs users changing their username to the current channel.|
+|`!!channel log nicknames`<br>`!!channel log nickname`|Logs users changing their nickname to the current channel.|
+|`!!channel log avatar`<br>`!!channel log avatars`|Logs users changing their avatar to the current channel.|
+|`!!channel log roles`|Logs users having roles removed or added to the current channel.|
+|`!!channel log reactionremove`|Logs users removing reactions from messages to the current channel.|
+|`!!channel log announcements`|Logs announcements or status updates from the bot owners to the current channel.<br>**HIGHLY RECOMMENDED.**|
+|`!!channel log errors`|Logs non-command errors that occur with the bot, such as permissions being missing, to the current channel.|
+|`!!channel log punishments`|Logs the following punishment-related events to the current channel:<br>Ban, Kick, Appeal, Revoke, Mute, and Warn.|
+|`!!channel log tally`|Logs users joining AND leaving the server to the current channel|
+|`!!channel log messages`|Logs message-related (Update, Delete) events to the current channel.|
+|`!!channel settings [channel]`|Views custom bot settings for a specific text channel, as well as their current values.<br>`channel`: The channel you wish to view settings for. Defaults to the current channel if no channel is provided. **(optional)**|
+|`!!channel settings enable <setting> [channel]`<br>`!!channel settings disable <setting> [channel]`|Enables or disables a custom bot setting for a specific text channel.<br>`setting`: The setting you wish to enable or disable.<br>`channel`: The channel you wish to change the setting for. Defaults to the current channel is no channel is provided. **(optional)**|
+## Emoji
+Management of custom server emoji.
+|Command|Description|
+|---|---|
+|`!!emoji <emoji>`<br>`!!emoji info <emoji>`<br>`!!e <emoji>`<br>`!!e info <emoji>`|Views info about a custom emoji from any server.<br>`emoji`: The custom emoji you wish to view info for. Must not be a default Discord emoji.|
+|`!!emoji big <emoji>`<br>`!!e big <emoji>`|Blows up an emoji to a much bigger size.<br>`emoji`: The emoji you wish to view. Can be any emoji.|
+|`!!emoji delete <emoji>`<br>`!!e delete <emoji>`|Deletes an existing emoji from this server.<br>`emoji`: The emoji you wish to delete.|
+|`!!emoji size`<br>`!!e size`|Views the current size emoji will be resized to with the `e big` command.|
+|`!!emoji size <size>`<br>`!!e size <size>`|Updates the size emoji will be resized to with the `e big` command.<br>`size`: The new size to resize emoji to. Must be a power of 2, and `16 <= size <= 512`. The default size is 256.|
+|`!!emoji create [name...]`<br>`!!e create [name...]`|Creates a new custom emoji from an image you upload.<br>`name`: The name of the new emoji you are creating. Will default to the name of the image you upload. **(optional)**|
+|`!!emoji clone <emoji> [newName...]`<br>`!!emoji copy <emoji> [newName...]`<br>`!!emoji steal <emoji> [newName...]`<br>`!!e clone <emoji> [newName...]`<br>`!!e copy <emoji> [newName...]`<br>`!!e steal <emoji> [newName...]`|Clones a custom emoji to your server.<br>`emoji`: The custom emoji you wish to clone.<br>`newName`: The name of the new emoji you are creating. Will default to the name of the emoji you are cloning. **(optional)**|
+|`!!emoji blacklist`<br>`!!e blacklist`|Views blacklisted emoji servers and server emoji managers.|
+|`!!emoji blacklist <guild...>`<br>`!!e blacklist <guild...>`|Adds or removes a specific server from having its emoji used with `e big`.<br>`guild`: The server you wish to add or remove.|
+|`!!emoji blacklist <user...>`<br>`!!e blacklist <user...>`|Adds or removes a specific user from having servers they manage from having emoji used with `e big`.<br>`user`: The user in the server you with to add or remove.|
+|`!!emoji blacklist <userId>`<br>`!!e blacklist <userId>`|Adds or removes a specific user ID from having servers they manage from having emoji used with `e big`.<br>`userId`: The ID of the user you wish to add or remove.|
+## Highlights
+Management of personal text highlights à la IRC.
+|Command|Description|
+|---|---|
+|`!!highlights`<br>`!!highlights list`|If used in a server, lists all your highlights for that server.<br>If used in DMs, lists all highlights across all servers, including global highlights.|
+|`!!highlights add <text...>`|If used in a server, adds a new server highlight.<br>If used in DMs, adds a new highlight for all servers you are in.<br>`text`: The text you wish to highlight you.|
+|`!!highlights remove <text...>`<br>`!!highlights rem <text...>`<br>`!!highlights rm <text...>`|If used in a server, removes an existing server highlight.<br>If used in DMs, removes all highlights across all servers with that text.<br>`text`: The text you wish to no longer highlight you.|
+|`!!highlights remove <highlight>`<br>`!!highlights rem <highlight>`<br>`!!highlights rm <highlight>`|Removes an existing highlight.<br>`highlight`: The ID of the highlight you wish to remove.|
+|`!!highlights clear`|If used in a server, removes all your existing server highlights.<br>If used in DMs, removes all your existing highlights across all servers.|
+|`!!highlights blacklist`|Views your current highlight blacklist channels and users.|
+|`!!highlights blacklist add <user...>`|Adds a user to your highlight blacklist.<br>`user`: The user you wish to exclude from highlighting you.|
+|`!!highlights blacklist add <channel...>`|Adds a channel to your highlight blacklist.<br>`channel`: The channel you wish to exclude from highlighting you.|
+|`!!highlights blacklist add <targetId>`|Adds a channel or user to your highlight blacklist by ID.<br>`targetId`: The ID of the user or channel you wish to exclude from highlighting you.|
+|`!!highlights blacklist remove <user...>`|Removes a user from your highlight blacklist.<br>`user`: The user you wish to remove from your blacklist.|
+|`!!highlights blacklist remove <channel...>`|Removes a channel from your highlight blacklist.<br>`channel`: The channel you wish to remove from your blacklist..|
+|`!!highlights blacklist remove <targetId>`|Removes a channel or user from your highlight blacklist by ID.<br>`targetId`: The ID of the user or channel you wish to remove from from your blacklist.|
 ## Info
-|Command|Summary|Usage|
-|---|---|---|
-|`!!prefix`|Gets or sets the guild's prefix.<br> Use the default prefix `!!` to see the guild's prefix if the prefix is unknown.<br><br>*Note: Prefixes are limited to 25 characters in length. If you wish to have (trailing) space in your prefix, wrap it in "quotes ".*|`!!prefix`<br>`!!prefix .`|
-|`!!userinfo`<br>`!!uinfo`<br>`!!whois`|Gets a user's info, including roles, join date, and other info. Defaults to yourself if no user is specified.<br>Supports searching for any user (even ones not in the guild) by ID only.|`!!uinfo`<br>`!!uinfo @SomeUser`|
-|`!!avatar`<br>`!!av`|Gets a user's avatar. Defaults to yourself if no user is specified.|`!!avatar`<br>`!!avatar @SomeUser`|
-|`!!guildinfo`<br>`!!ginfo`<br>`!!serverinfo`<br>`!!sinfo`|Get's the guild's information, including owner, creation date, and other information.|`!!ginfo`|
-|`!!ping`|Checks the bot's Discord API latency.|`!!ping`|
-|`!!help`<br>`!!h`|Have the bot DM you a help message, or get help for a specific command.|`!!help`<br>`!!help commandName`|
-|`!!modules`|Get a list of module names currently available for use.|`!!modules`|
-|`!!commands`<br>`!!cmds`|Get a list of command names and aliases for a specific module.|`!!commands Utility`|
-|`!!stats`|Get bot stats, including total presence, commands run, and memory usage.|`!!stats`|
-## Fun
-|Command|Summary|Usage|
-|---|---|---|
-|`!!big`<br>`!!expand`|Blow up an emote or emoji.|`!!big 😩`|
-|`!!startvote`<br>`!!vote`|Start a vote in the current channel.|`!!vote ban all mods`|
-|`!!rate`|Rate something (or someone) out of 10.|`!!rate team fortress 2`<br>`!!rate @SomeUser`|
-|`!!8ball`<br>`!!8`|Ask the Magic 8-ball a question.|`!!8ball will I die tomorrow?`|
-|`!!randomtip`<br>`!!tip`|Get a random tip about a TF2 class. Supply no arguments to get a random tip about a random class.|`!!tip`<br>`!!tip scout`|
-## CustomCommands
-|Command|Summary|Usage|
-|---|---|---|
-|`!!addcustomcommand`<br>`!!addcc`<br>`!!acc`|Add a custom command with a trigger, optional cooldown, and response.<br>Supports TOML embeds.|`!!addcc hug 10s you just got hugged!`<br>`!!addcc boop booped!`|
-|`!!listcustomcommands`<br>`!!listcc`<br>`!!lcc`|List custom commands for this guild.<br>Supply a page number to view more.|`!!lcc`<br>`!!lcc 2`|
-|`!!removecustomcommand`<br>`!!removecc`<br>`!!rcc`|Remove a custom command by ID.|`!!rcc 10`|
-## Configuration
-|Command|Summary|Usage|
-|---|---|---|
-|`!!showconfig`<br>`!!config`|Show this guild's configuration.|`!!showconfig`|
-|`!!prefix`|Gets or sets the guild's prefix.<br>Use the default prefix `!!` to see the guild's prefix if the prefix is unknown.<br><br>*Note: Prefixes are limited to 25 characters in length. If you wish to have (trailing) space in your prefix, wrap it in "quotes ".*|`!!prefix`<br>`!!prefix .`|
-|`!!muterole`|Gets or sets the guild's mute role.<br><br>Supply no arguments to view the current mute role (if set).<br>Use `!!mute` to automatically apply this role to a user.|`!!muterole Silenced`<br>`!!muterole disable`|
-|`!!ltprole`|Gets or sets the guild's Looking to Play role.<br><br>Supply no arguments to view the current LTP role (if set).<br>Use `!!ltp` to automatically apply this role to yourself.|`!!ltprole Looking to Play`<br>`!!ltprole disable`|
-|`!!ltpduration`|Gets or set the guild's Looking to Play role maximum duration.<br><br>Supply no arguments to view the current maximum duration.<br>This timeout has a minimum of 1 minute, but you may specify `0` to disable it.<br><br>*Note: Expired Looking to Play role assignments are checked every 20 seconds and may not be accurate to the second.*|`!!ltpduration 0`<br>`!!ltpduration 4h`|
-|`!!log`|Log an event in the current channel.<br><br>If the current event is already being logged in this channel, it will be disabled.<br>If the current event is being logged in another channel, it will be switched to this channel.<br>Currently supported log types: ```All, Warn, Appeal, Mute, Join, Leave, Ban, Unban, MessageDelete, MessageUpdate```<br><br>*Note: some commands require events to be logged to function correctly, notably Appeal, (Un)Ban, (Un)Mute, and Warn.*|`!!log appeal`|
-|`!!suggestionchannel`|Gets or sets the guild's suggestion channel.<br>Supply no arguments to view the current channel (if set).<br>Use `!!suggest` to add a suggestion to that channel.|`!!suggestionchannel #suggestions`|
-|`!!suggestionarchivechannel`|Gets or sets the guild's suggestion archive channel.<br>Supply no arguments to view the current channel (if set).<br>|`!!suggestionarchive #suggestion-archive`|
-|`!!greetings`|Enable or disable greeting functionality for this guild.<br>Supply no arguments to view the current status of it.<br>Use `!!greetchannel` to set the greeting channel.<br>Use `!!greetmessage` to set the greeting message.<br>Use `!!greettimeout` to set the greeting timeout.|`!!greetings enable`|
-|`!!greetchannel`|Sets the guild's greeting channel.<br>Supply no arguments to view the current channel (if set).<br>Use `!!greetings enable` to enable greetings.<br>Use `!!greetmessage` to change the greeting message.<br>Use `!!greettimeout` to change the greeting timeout.|`!!greetchannel #welcome`|
-|`!!greettimeout`|Sets the guild's greeting message timeout.<br>Supply no arguments to view the current timeout.<br>To disable the timeout, simply supply `0`.<br>Use `!!greetings enable` to enable greetings.<br>Use `!!greetmessage` to change the greeting message.<br>Use `!!greetchannel` to set the greeting channel.<br>|`!!greettimeout 1m`<br>`!!greettimeout 0`|
-|`!!greetmessage`<br>`!!greetmsg`|Sets the guild's greeting message. Supports TOML embeds.<br>Supply no arguments to view the currently set greeting message.<br>Use the placeholder `{guild.name}` and `{user.mention}` for the guild name and user mention, respectively.<br>Use `!!greetings enable` to enable greetings.<br>Use `!!greettimeout` to change the greeting timeout.Use `!!greetchannel` to set the greeting channel.<br>|`!!greetmessage Welcome to {guild}, {user}!`|
-|`!!upvotearrow`|Sets the guild's upvote arrow emote.<br>Supply no arguments to view the currently set emote.<br>The `!!vote` and `!!suggest` commands utilize this emote.|`!!upvotearrow ⬆`|
-|`!!downvotearrow`|Sets the guild's downvote arrow emote.<br>Supply no arguments to view the currently set emote.<br>The `!!vote` and `!!suggest` commands utilize this emote.|`!!downvotearrow ⬆`|
-|`!!levelupemote`|Sets the guild's level up emote icon.<br>Supply no arguments to view the currently set emote.<br>This emote is used when reacting to a message which results in a user leveling up.|`!!levelupemote 🎉`|
-|`!!levelupwhitelist`|Sets the guild's level up notification whitelist.<br>Supply no arguments to view the current whitelist.<br>Supply either `reaction`, `channel`, or both, separated with a space.<br>You may also use `none` to disable any level up notifications.|`!!levelupwhitelist reaction channel`<br>`!!levelupwhitelist none`|
-|`!!trackrespects`|Enables or disables respects-tracking functionality on this guild.<br>Supply no arguments to view the current status of it.<br>Typing "F" in any channel will pay your respects once per day.|`!!trackrespects disable`|
-|`!!filterinvites`|Enables or disables invite-filtering functionality on this guild.<br>Any invites posted which are not from this guild will be automatically deleted.<br>Supply no arguments to view the current status of it.<br><br><br>*Note: in order to detect invites for this guild to ignore, the bot needs ManageGuild permissions.*|`!!filterinvites enable`|
-|`!!phraseminlength`|Sets the guild's minimum phrase length.<br>Supply no arguments to view the current minimum length.<br><br>*Note: Length must be greater than or equal to 3.*|`!!phraseminlength 5`|
-|`!!verboseerrors`|Enables or disables verbose errors for this guild.<br>Nearly all command errors will result in a more verbose error message.<br>Supply no arguments to view the current status of it.|`!!verboseerrors enable`|
-|`!!trackxp`|Enable or disable guild XP stats and tracking.<br>Supply no arguments to view the current setting.|`!!trackxp disable`|
-|`!!xpgaininterval`|Set the guild's XP gain interval.<br>Supply no arguments to view the current value.<br>This is the minimum rate at which users can gain guild XP.|`!!xpgaininteral 10m`|
-|`!!xpgainamount`|Sets the guild's XP gain amount.<br>Supply no arguments to view the current value.<br>This is the amount of guild XP a user will gain every interval that they send a message.|`!!xpgainamount 50`|
-|`!!bigemotesize`|Sets the guild's big emote size.<br>Supply no arguments to view the current value.<br>Valid values are: **128, 256, 512**<br>This is the size emotes will be when using `!!big`.|`!!bigemotesize 512`|
-|`!!resetconfig`|Reset the guild config to all default values.<br>Only usable by the guild owner.|`!!resetconfig`|
-|`!!permrole`|Sets the guild's permrole.<br>Supply no arguments to view the current permrole.|`!!permrole`<br>`!!permrole Moderator`|
-|`!!addmessagefilter`<br>`!!amf`|Add a message filter by type and name, or just by name.<br>Messages sent matching this filter will be automatically deleted.<br>Supported filter types: `Exact, Contains, Regex` (default: Exact)|`!!amf bad word`<br>`!!amf exact MATCH ME EXACTLY`|
-|`!!getmessagefilters`<br>`!!gmf`|Get a list of message filters on this guild.<br>Supply a page number to view more.|`!!gmf`|
-|`!!removemessagefilter`<br>`!!rmf`|Remove a message filter by ID.|`!!rmf 5`|
+Provides information about the bot and its commands.
+|Command|Description|
+|---|---|
+|`!!modules`|Lists all currently available command modules.|
+|`!!commands <module...>`<br>`!!module <module...>`|Lists information for a module, as well as its commands.<br>`module`: The full name of the module you wish to view commands for.|
+|`!!help <commandName...>`|Displays help information for a specific command.<br>`commandName`: The name of the command you wish to view help for.|
+|`!!help`|Sends a general bot help message in your DMs.|
+|`!!stats`|Displays various bot statistics and information.|
+|`!!ping`|Attempts to get the bot's current Discord WebSocket latency.|
+|`!!cooldown <commandName...>`|Views a command's custom cooldown, if it exists.<br>`commandName`: The name of the command whose cooldown you wish to view.|
+|`!!cooldown <commandName> <cooldown>`|Updates a command's custom cooldown.<br>`commandName`: The name of the command whose cooldown you wish to update.<br>`cooldown`: The new duration of the command's new cooldown.|
+|`!!cooldown remove <commandName>`|Restores a command's custom cooldown to the default global cooldown.<br>`commandName`: The name of the command whose cooldown you with to remove.|
+## Moderation
+Tools to moderate and punish misbehaving users in your server.
+|Command|Description|
+|---|---|
+|`!!ban <target> [reason...]`|Bans a user from the server.<br>`target`: The user you wish to ban.<br>`reason`: The reason for the ban. **(optional)**|
+|`!!ban <targetId> [reason...]`|Bans a user from the server by ID.<br>`targetId`: The ID of the user you wish to ban.<br>`reason`: The reason for the ban. **(optional)**|
+|`!!tempban <target> <duration> [reason...]`|Temporarily bans a user from the server.<br>`target`: The user you wish to ban.<br>`duration`: The duration of the ban.<br>`reason`: The reason for the ban. **(optional)**|
+|`!!tempban <targetId> <duration> [reason...]`|Temporarily bans a user from the server by ID.<br>`targetId`: The ID of the user you wish to ban.<br>`duration`: The duration of the ban.<br>`reason`: The reason for the ban. **(optional)**|
+|`!!massban [arguments...]`|Provides the ability to ban multiple users at once.<br>`arguments`: TODO: Display all arguments, or post a link. **(optional)**|
+|`!!kick <target> [reason...]`|Kicks a user from the server.<br>`target`: The user you wish to kick.<br>`reason`: The reason for the kick. **(optional)**|
+|`!!mute <target> <duration> [reason...]`|Temporarily mutes a user in the server.<br>`target`: The user you wish to mute.<br>`duration`: The duration of the mute.<br>`reason`: The reason for the mute. **(optional)**|
+|`!!mute <target> [reason...]`|Permanently mutes a user in the server.<br>`target`: The user you wish to mute.<br>`reason`: The reason for the mute. **(optional)**|
+|`!!warn <target> [reason...]`|Gives a user a warning. Will automatically apply additional punishments if defined.<br>`target`: The user you wish to warn.<br>`reason`: The reason for the warning. Will be added to additional punishments. **(optional)**|
+|`!!block <target> [reason...]`<br>`!!channelmute <target> [reason...]`|Blocks a user from the current channel.<br>`target`: The user you wish to block.<br>`reason`: The reason for the block. **(optional)**|
+|`!!block <target> <channel> [reason...]`<br>`!!channelmute <target> <channel> [reason...]`|Blocks a user from a channel.<br>`target`: The user you wish to block.<br>`channel`: The channel you wish to block the user from.<br>`reason`: The reason for the block. **(optional)**|
+|`!!block <target> <duration> [reason...]`<br>`!!channelmute <target> <duration> [reason...]`|Temporarily blocks a user from the current channel.<br>`target`: The user you wish to block.<br>`duration`: The duration of the block.<br>`reason`: The reason for the block. **(optional)**|
+|`!!block <target> <channel> <duration> [reason...]`<br>`!!channelmute <target> <channel> <duration> [reason...]`|Temporarily blocks a user from a channel.<br>`target`: The user you wish to block.<br>`channel`: The channel you wish to block the user from.<br>`duration`: The duration of the block.<br>`reason`: The reason for the block. **(optional)**|
+## Modmail
+Management of user <-> server modmail communications.
+|Command|Description|
+|---|---|
+|`!!modmail <guild> <message...>`<br>`!!modmail anon <guild> <message...>`<br>`!!modmail anonymous <guild> <message...>`<br>`!!mm <guild> <message...>`<br>`!!mm anon <guild> <message...>`<br>`!!mm anonymous <guild> <message...>`|Opens a new modmail thread.<br>**Can only be used in DMs.**<br>`guild`: The server you wish to open a modmail thread with.<br>`message`: The message you wish to send.|
+|`!!modmail reply <modmail> <message...>`<br>`!!mm reply <modmail> <message...>`|Replies to an existing modmail thread.<br>`modmail`: The ID of the modmail thread you're replying to.<br>`message`: The message you wish to send.|
+|`!!modmail close <modmail>`<br>`!!mm close <modmail>`|Closes an existing modmail thread.<br>`modmail`: The ID of the modmail thread you wish to close.|
+|`!!modmail toggleblacklist <target...>`<br>`!!modmail blacklist <target...>`<br>`!!mm toggleblacklist <target...>`<br>`!!mm blacklist <target...>`|Toggles blacklisting of a specific user from making new modmail threads.<br>`target`: The user you wish to toggle blacklisting on.|
+|`!!modmail toggleblacklist <modmail>`<br>`!!modmail blacklist <modmail>`<br>`!!mm toggleblacklist <modmail>`<br>`!!mm blacklist <modmail>`|Toggles blacklisting of the author of a modmail thread from making new ones.<br>`modmail`: The ID of the modmail thread whose author you are toggling blacklisting on.|
+|`!!modmail toggleblacklist <userId>`<br>`!!modmail blacklist <userId>`<br>`!!mm toggleblacklist <userId>`<br>`!!mm blacklist <userId>`|Toggles blacklisting of a specific user from making new modmail threads by ID.<br>`userId`: The ID of the user you wish to toggle blacklisting on.|
+|`!!modmail show <modmail> [page]`<br>`!!modmail thread <modmail> [page]`<br>`!!mm show <modmail> [page]`<br>`!!mm thread <modmail> [page]`|Displays all messages from a modmail thread.<br>`modmail`: The ID of the modmail thread you wish to view.<br>`page`: The page you wish to view. Defaults to page 1. **(optional)**|
+|`!!modmail channel`<br>`!!mm channel`|Views the server's currently set modmail channel.|
+|`!!modmail channel <channel>`<br>`!!mm channel <channel>`|Updates the server's modmail channel.<br>`channel`: The channel you wish to use as the new modmail channel.|
+## Permissions
+Management of custom bot command and module permissions.
+|Command|Description|
+|---|---|
+|`!!permissions [page]`<br>`!!permissions list [page]`|Lists all custom bot command permissions.<br>Permissions are displayed (and checked) in the reverse order they were created, newest first.<br>`page`: The page you wish to view. Defaults to page 1. **(optional)**|
+|`!!permissions remove <permission>`<br>`!!permissions rem <permission>`<br>`!!permissions rm <permission>`|Removes a specific custom bot command permission.<br>`permission`: The ID of the permission you wish to remove.|
+|`!!permissions clear`|Clears ALL custom bot command permissions.|
+|`!!permissions enable command <name>`<br>`!!permissions enable module <name>`<br>`!!permissions disable command <name>`<br>`!!permissions disable module <name>`|Enables or disables a command or module for the entire server.<br>`name`: The name of the command or module.|
+|`!!permissions enable command <name> <user...>`<br>`!!permissions enable module <name> <user...>`<br>`!!permissions disable command <name> <user...>`<br>`!!permissions disable module <name> <user...>`|Enables or disables a command or module for a specific user.<br>`name`: The name of the command or module.<br>`user`: The user you are modifying permissions for.|
+|`!!permissions enable command <name> <role...>`<br>`!!permissions enable module <name> <role...>`<br>`!!permissions disable command <name> <role...>`<br>`!!permissions disable module <name> <role...>`|Enables or disables a command or module for a specific role.<br>`name`: The name of the command or module.<br>`role`: The role you are modifying permissions for.|
+|`!!permissions enable command <name> <channel...>`<br>`!!permissions enable module <name> <channel...>`<br>`!!permissions disable command <name> <channel...>`<br>`!!permissions disable module <name> <channel...>`|Enables or disables a command or module for a specific channel.<br>`name`: The name of the command or module.<br>`channel`: The channel you are modifying permissions for.|
+|`!!permissions enable all`<br>`!!permissions disable all`|Enables or disables ALL commands for the entire server.|
+|`!!permissions enable all <user...>`<br>`!!permissions disable all <user...>`|Enables or disables ALL commands for a specific user.<br>`user`: The user you are modifying permissions for.|
+|`!!permissions enable all <role...>`<br>`!!permissions disable all <role...>`|Enables or disables ALL commands for a specific role.<br>`role`: The role you are modifying permissions for.|
+|`!!permissions enable all <channel...>`<br>`!!permissions disable all <channel...>`|Enables or disables ALL commands for a specific channel.<br>`channel`: The channel you are modifying permissions for.|
+## Prune
+Utilities to remove messages from a channel.
+|Command|Description|
+|---|---|
+|`!!prune`<br>`!!purge`|Prunes the bot's last 10 messages in this channel.|
+|`!!prune <limit>`<br>`!!purge <limit>`|Prunes messages from this channel.<br>`limit`: The number of messages to prune.|
+|`!!prune <limit> <direction> <messageId>`<br>`!!purge <limit> <direction> <messageId>`|Prunes messages from this channel after or before a specific message.<br>`limit`: The number of messages to prune.<br>`direction`: The direction (after or before) to prune.<br>`messageId`: The message ID to start from.|
+|`!!prune <limit> <user...>`<br>`!!purge <limit> <user...>`|Prunes messages from this channel that were posted by a specific user.<br>`limit`: The number of messages to prune.<br>`user`: The user whose messages you wish to prune.|
+|`!!prune <limit> <userId>`<br>`!!purge <limit> <userId>`|Prunes messages from this channel that were posted by a specific user ID.<br>`limit`: The number of messages to prune.<br>`userId`: The ID of the user whose messages you wish to prune.|
+|`!!prune text <limit> <text...>`<br>`!!purge text <limit> <text...>`|Prunes messages from this channel that contain specific text.<br>`limit`: The number of messages to prune.<br>`text`: The text to match for pruning.|
+## Punishments
+Managment of bot punishment cases and punishment-related configuration.
+|Command|Description|
+|---|---|
+|`!!appeal <punishment> <reason...>`|Appeals an existing, appealable punishment.<br>`punishment`: The ID of the punishment you are appealing.<br>`reason`: The reason for your appeal.|
+|`!!punishments [page]`<br>`!!cases [page]`|Views all punishment cases on this server, sorted by newest first.<br>`page`: The page you wish to view. Defaults to page 1. **(optional)**|
+|`!!punishments <user> [page]`<br>`!!cases <user> [page]`|Views all punishment cases on this server for a specific user.<br>`user`: The user you wish to view punishment cases for.<br>`page`: The page you wish to view. Defaults to page 1. **(optional)**|
+|`!!punishments <userId> [page]`<br>`!!cases <userId> [page]`|Views all punishment cases on this server for a specific user by ID.<br>`userId`: The ID of the user you wish to view punishment cases for.<br>`page`: The page you wish to view. Defaults to page 1. **(optional)**|
+|`!!punishment <punishment>`<br>`!!case <punishment>`|Views detailed information about a single punishment case.<br>`punishment`: The ID of the punishment you wish to view.|
+|`!!revoke <punishment> [reason...]`|Revokes a punishment case (which has not already been revoked).<br>`punishment`: The ID of the revocable punishment.<br>`reason`: The reason this punishment is being revoked. **(optional)**|
+|`!!reason <punishment> <reason...>`|Adds or updates a reason for an existing punishment case.<br>`punishment`: The ID of the punishment you wish to update the reason for.<br>`reason`: The new reason for this punishment.|
+|`!!warningpunishment <count>`<br>`!!warnp <count>`|Views automatic punishments given out for warnings.<br>`count`: The warning count you wish to view punishments for.|
+|`!!warningpunishment <count> <type> [duration]`<br>`!!warnp <count> <type> [duration]`|Sets an automatic punishment for a certain number of warnings.<br>`count`: The warning count you wish to set a punishment for.<br>`type`: The punishment type (ban, kick, mute) you wish to be given.<br>`duration`: The duration of the ban or mute that is given. **(optional)**|
+|`!!warningpunishments`<br>`!!warnps`|Views all currently set automatic punishments for warnings.|
+## ReactionRoles
+Management of custom roles given out as a result of reactions to a message.
+|Command|Description|
+|---|---|
+|`!!reactionrole list`<br>`!!rr list`|Views all current reaction roles for this server.|
+|`!!reactionrole add <messageId> <emoji> <role...>`<br>`!!reactionrole create <messageId> <emoji> <role...>`<br>`!!rr add <messageId> <emoji> <role...>`<br>`!!rr create <messageId> <emoji> <role...>`|Creates a new reaction role.<br>`messageId`: The ID of a message in the current channel you wish to use.<br>`emoji`: The emoji which is reacted with to give or remove the role.<br>`role`: The role to give or remove.|
+|`!!reactionrole add <channel> <messageId> <emoji> <role...>`<br>`!!reactionrole create <channel> <messageId> <emoji> <role...>`<br>`!!rr add <channel> <messageId> <emoji> <role...>`<br>`!!rr create <channel> <messageId> <emoji> <role...>`|Creates a new reaction role.<br>`channel`: The channel the message you wish to use is in.<br>`messageId`: The ID of a message in the channel.<br>`emoji`: The emoji which is reacted with to give or remove the role.<br>`role`: The role to give or remove.|
+|`!!reactionrole add <message> <emoji> <role...>`<br>`!!reactionrole create <message> <emoji> <role...>`<br>`!!rr add <message> <emoji> <role...>`<br>`!!rr create <message> <emoji> <role...>`|Creates a new reaction role.<br>`message`: The link to the message you wish to use.<br>`emoji`: The emoji which is reacted with to give or remove the role.<br>`role`: The role to give or remove.|
+|`!!reactionrole remove <reactionRole>`<br>`!!reactionrole rem <reactionRole>`<br>`!!reactionrole rm <reactionRole>`<br>`!!rr remove <reactionRole>`<br>`!!rr rem <reactionRole>`<br>`!!rr rm <reactionRole>`|Removes an existing reaction role.<br>`reactionRole`: The ID of the reaction role you wish to remove.|
+## Reminders
+Creation and management of personal bot reminders.
+|Command|Description|
+|---|---|
+|`!!reminder <duration> [text...]`<br>`!!reminder create <duration> [text...]`<br>`!!remind <duration> [text...]`<br>`!!remind create <duration> [text...]`<br>`!!remindme <duration> [text...]`<br>`!!remindme create <duration> [text...]`|Creates a new reminder.<br>`duration`: The duration of the reminder.<br>`text`: The text you wish to be reminded about. **(optional)**|
+|`!!reminder list`<br>`!!remind list`<br>`!!remindme list`|If used in a server, lists all of your reminders created in that server.<br>If used in DMs, lists all of your reminders created across all servers.|
+|`!!reminder remove <reminder>`<br>`!!reminder rem <reminder>`<br>`!!reminder rm <reminder>`<br>`!!remind remove <reminder>`<br>`!!remind rem <reminder>`<br>`!!remind rm <reminder>`<br>`!!remindme remove <reminder>`<br>`!!remindme rem <reminder>`<br>`!!remindme rm <reminder>`|Removes an existing reminder.<br>`reminder`: The ID of the reminder you wish to remove.|
+## Roles
+Management and creation of custom server roles.
+|Command|Description|
+|---|---|
+|`!!role <role...>`<br>`!!role info <role...>`|Views basic information about an existing role.<br>`role`: The role you wish to view information for.|
+|`!!role create <name> [color...]`|Creates a new role.<br>`name`: The name of the new role.<br>`color`: The color of the new role. **(optional)**|
+|`!!role delete <role...>`|Deletes an existing role.<br>`role`: The role you wish to delete.|
+|`!!role color <role...>`|Views an existing role's color.<br>`role`: The role whose color you wish to view.|
+|`!!role color <role> <color...>`|Updates an existing role's color.<br>`role`: The role whose color you wish to modify.<br>`color`: The new color for the role. Can be `none` or `default` to restore the default color.|
+|`!!role give <user> <role>`<br>`!!role grant <user> <role>`|Gives an existing role to a user.<br>`user`: The user you wish to give a role.<br>`role`: The role you wish to give to the user.|
+|`!!role remove <target> <role>`<br>`!!role revoke <target> <role>`|Removes an existing role from a user.<br>`target`: The user you wish to remove a role from.<br>`role`: The role you wish to remove from the user.|
+|`!!role move <target> <direction> <move...>`|Moves an existing role above or below another one.<br>`target`: The role you wish to move.<br>`direction`: The direction (above, below) you wish to move the role.<br>`move`: The role you wish to move the first role above or below.|
+|`!!role rename <target> <newName...>`|Renames an existing role.<br>`target`: The role you wish to rename.<br>`newName`: The new name for the role.|
+|`!!role mention <role...>`|Mentions an existing role in the current channel.<br>If the role is not already able to be mentioned, temporarily makes it able to be mentioned.<br>`role`: The role you wish to mention.|
+## SelfRoles
+Management and creation of self-assignable roles via commands.
+|Command|Description|
+|---|---|
+|`!!selfrole list`<br>`!!sr list`|Lists all currently available self-assignable roles on this server.|
+|`!!selfrole add <role...>`<br>`!!sr add <role...>`|Adds an existing self-assignable role to yourself.<br>`role`: The role you wish to add.|
+|`!!selfrole remove <role...>`<br>`!!selfrole rem <role...>`<br>`!!selfrole rm <role...>`<br>`!!sr remove <role...>`<br>`!!sr rem <role...>`<br>`!!sr rm <role...>`|Removes an existing self-assignable role from yourself.<br>`role`: The role you wish to remove.|
+|`!!selfrole create <role...>`<br>`!!sr create <role...>`|Creates a new self-assignable role.<br>`role`: The role you wish to mark as self-assignable.|
+|`!!selfrole delete <role...>`<br>`!!sr delete <role...>`|Deletes an existing self-assignable role.<br>`role`: The role you wish to remove the self-assingable mark for.|
+|`!!selfrole group add <group> <role...>`<br>`!!sr group add <group> <role...>`|Adds an existing self-assignable role to an exclusive group which only one role can be picked from.<br>`group`: The ID of the group you wish to assign the role to.<br>`role`: The role you wish to assign to a group.|
+|`!!selfrole group remove <group> <role...>`<br>`!!sr group remove <group> <role...>`|Removes an existing self-assignable role from an exclusive group.<br>`group`: The ID of the group you wish to remove the role from.<br>`role`: The role you wish to remove from a group.|
+## Server
+Management of server features and settings.
+|Command|Description|
+|---|---|
+|`!!server`<br>`!!server info`<br>`!!guild`<br>`!!guild info`|Views basic information about the current server.|
+|`!!server banprune`<br>`!!guild banprune`|Views the current number of days of messages that are pruned when users are banned via the bot.|
+|`!!server banprune <days>`<br>`!!guild banprune <days>`|Updates the number of days of messages that are pruned when users are banned via the bot.<br>`days`: The number of days of messages to prune. Can be 0 to not prune any messages.|
+|`!!server xprate`<br>`!!guild xprate`|Views the server's custom XP gain rate.|
+|`!!server xprate <rate> <interval...>`<br>`!!guild xprate <rate> <interval...>`|Sets the server's custom XP gain rate.<br>`rate`: The amount of XP you should gain every interval you send a message. The default is 50.<br>`interval`: The minimum interval between XP gains. The default is 5 minutes.|
+|`!!server levelemoji`<br>`!!guild levelemoji`|Views the server's custom level-up emoji.|
+|`!!server levelemoji <emoji>`<br>`!!guild levelemoji <emoji>`|Updates the server's custom level-up emoji.<br>`emoji`: The emoji you wish to use. The default is 🎉.|
+|`!!server upvote`<br>`!!guild upvote`|Views the server's custom upvote emoji.|
+|`!!server upvote <emoji>`<br>`!!guild upvote <emoji>`|Updates the server's custom upvote emoji.<br>`emoji`: The emoji you wish to use. The default is ⬆️.|
+|`!!server downvote`<br>`!!guild downvote`|Views the server's custom downvote emoji.|
+|`!!server downvote <emoji>`<br>`!!guild downvote <emoji>`|Updates the server's custom downvote emoji.<br>`emoji`: The emoji you wish to use. The default is ⬇️.|
+|`!!server muterole`<br>`!!guild muterole`|Views the server's mute role. Given to users who are muted by the bot.|
+|`!!server muterole <role...>`<br>`!!guild muterole <role...>`|Updates the server's mute role. Given to users who are muted by the bot.<br>`role`: The role you wish to use.|
+|`!!server joinrole`<br>`!!guild joinrole`|Views the server's join role. Given to users who join the server.|
+|`!!server joinrole <role...>`<br>`!!guild joinrole <role...>`|Updates the server's join role. Given to users who join the server.<br>`role`: The role you wish to use.|
+|`!!server cooldownimmunityrole`<br>`!!guild cooldownimmunityrole`|Views the server's cooldown immunity role. Users with this role are immune to all custom server command cooldowns.|
+|`!!server cooldownimmunityrole <role...>`<br>`!!guild cooldownimmunityrole <role...>`|Updates the server's cooldown immunity role. Users with this role are immune to all custom server command cooldowns.<br>`role`: The role you wish to use. **Note: This does not make the role immune to globally enforced cooldowns.**|
+|`!!server messagefilter blacklist`<br>`!!server mf blacklist`<br>`!!guild messagefilter blacklist`<br>`!!guild mf blacklist`|Views the current message filter channel blacklist.|
+|`!!server messagefilter blacklist <channel>`<br>`!!server mf blacklist <channel>`<br>`!!guild messagefilter blacklist <channel>`<br>`!!guild mf blacklist <channel>`|Toggles blacklisting for a channel from the message filters.<br>Channels which are blacklisted will not have text on the message filters deleted.<br>`channel`: The channel you wish to add or remove from the blacklist.|
+|`!!server messagefilter [page]`<br>`!!server mf [page]`<br>`!!guild messagefilter [page]`<br>`!!guild mf [page]`|Views all current automatic message filters.<br>`page`: The page you wish to start at. Defaults to page 1. **(optional)**|
+|`!!server messagefilter add <filterText...>`<br>`!!server mf add <filterText...>`<br>`!!guild messagefilter add <filterText...>`<br>`!!guild mf add <filterText...>`|Adds a new message filter.<br>Any messages containing this text will be automatically deleted if the author lacks Manage Messages permissions.<br>`filterText`: The text you wish to filter.|
+|`!!server messagefilter remove <filter>`<br>`!!server messagefilter rem <filter>`<br>`!!server messagefilter rm <filter>`<br>`!!server mf remove <filter>`<br>`!!server mf rem <filter>`<br>`!!server mf rm <filter>`<br>`!!guild messagefilter remove <filter>`<br>`!!guild messagefilter rem <filter>`<br>`!!guild messagefilter rm <filter>`<br>`!!guild mf remove <filter>`<br>`!!guild mf rem <filter>`<br>`!!guild mf rm <filter>`|Removes an existing message filter.<br>`filter`: The ID of the filter you wish to remove.|
+|`!!server messagefilter clear`<br>`!!server mf clear`<br>`!!guild messagefilter clear`<br>`!!guild mf clear`|Clears all message filters on this server.|
+|`!!server settings`<br>`!!guild settings`|Lists all available server settings for this server, as well as their current values.|
+|`!!server settings enable <setting>`<br>`!!server settings disable <setting>`<br>`!!guild settings enable <setting>`<br>`!!guild settings disable <setting>`|Enables or disables a specific setting for this server.<br>`setting`: The setting you wish to enable or disable.|
+|`!!server prefixes`<br>`!!server prefixes list`<br>`!!server prefix`<br>`!!server prefix list`<br>`!!guild prefixes`<br>`!!guild prefixes list`<br>`!!guild prefix`<br>`!!guild prefix list`|Lists all custom bot prefixes for this server.|
+|`!!server prefixes add <prefix>`<br>`!!server prefix add <prefix>`<br>`!!guild prefixes add <prefix>`<br>`!!guild prefix add <prefix>`|Adds a new custom bot prefix.<br>`prefix`: The prefix you wish to add.|
+|`!!server prefixes remove <prefix>`<br>`!!server prefix remove <prefix>`<br>`!!guild prefixes remove <prefix>`<br>`!!guild prefix remove <prefix>`|Removes an existing custom bot prefix.<br>`prefix`: The prefix you wish to remove.|
+|`!!server prefixes clear`<br>`!!server prefix clear`<br>`!!guild prefixes clear`<br>`!!guild prefix clear`|Removes ALL existing custom bot prefixes, if any exist.|
+|`!!server levelwhitelist enable <notification>`<br>`!!server levelwhitelist disable <notification>`<br>`!!guild levelwhitelist enable <notification>`<br>`!!guild levelwhitelist disable <notification>`|Enables or disables a specific type of level up notification for this server.<br>`notification`: The level-up notification you wish to enable or disable. Can be `Channel` or `Reaction`.|
+|`!!server levelwhitelist`<br>`!!guild levelwhitelist`|Displays the current level-up notification whitelist for this server.|
+|`!!server levelrewards [page]`<br>`!!server levelrewards list [page]`<br>`!!guild levelrewards [page]`<br>`!!guild levelrewards list [page]`|Lists all currently defined level-up rewards.<br>`page`: The page you wish to start at. Defaults to page 1. **(optional)**|
+|`!!server levelrewards remove <level>`<br>`!!guild levelrewards remove <level>`|Removes all existing level-up rewards for a Tier 1 level.<br>`level`: The level you wish to remove all rewards for.|
+|`!!server levelrewards remove <tier> <level>`<br>`!!guild levelrewards remove <tier> <level>`|Removes all existing level-up rewards for a tier and level.<br>`tier`: The tier you wish to remove all rewards for.<br>`level`: The level you wish to remove all rewards for.|
+|`!!server levelrewards clear`<br>`!!guild levelrewards clear`|Removes all existing level-up rewards for all tiers and levels.|
+|`!!server levelrewards add role <level>`<br>`!!guild levelrewards add role <level>`|Adds or modifies a custom role level-up reward for Tier 1.<br>`level`: The level you wish to set a reward for.|
+|`!!server levelrewards add role <tier> <level>`<br>`!!guild levelrewards add role <tier> <level>`|Adds or modifies a custom role level-up reward.<br>`tier`: The tier you wish to set a reward for.<br>`level`: The level you wish to set a reward for.|
+|`!!server greeting`<br>`!!guild greeting`|Views the server's current greeting message, if it is set.|
+|`!!server greeting <text...>`<br>`!!guild greeting <text...>`|Updates the server's greeting message.<br>`text`: The greeting message you wish to use. Can be a JSON embed, or "disable" to disable it.|
+|`!!server greeting channel`<br>`!!guild greeting channel`|Views the server's greeting channel.|
+|`!!server greeting channel <newChannel>`<br>`!!guild greeting channel <newChannel>`|Updates the server's greeting channel. Disables greeting DMs.<br>`newChannel`: The channel you wish to have greetings posted in.|
+|`!!server greeting duration`<br>`!!guild greeting duration`|Views the server's greeting auto-delete duration, if set.|
+|`!!server greeting duration <duration>`<br>`!!guild greeting duration <duration>`|Updates the server's greeting auto-delete duration. Only applies to channel greetings.<br>`duration`: The duration of time after which greetings are deleted, or `none` to disable deletion.|
+|`!!server greeting dm`<br>`!!guild greeting dm`|Toggles greeting DMs on or off. Disables the greeting channel if enabled.|
+|`!!server goodbye`<br>`!!guild goodbye`|Views the server's current goodbye message, if it is set.|
+|`!!server goodbye <text...>`<br>`!!guild goodbye <text...>`|Updates the server's goodbye message.<br>`text`: The goodbye message you wish to use. Can be a JSON embed, or "disable" to disable it.|
+|`!!server goodbye channel`<br>`!!guild goodbye channel`|Views the server's goodbye channel.|
+|`!!server goodbye channel <newChannel>`<br>`!!guild goodbye channel <newChannel>`|Updates the server's goodbye channel.<br>`newChannel`: The channel you wish to have goodbyes posted in.|
+|`!!server goodbye duration`<br>`!!guild goodbye duration`|Views the server's goodbye auto-delete duration, if set.|
+|`!!server goodbye duration <duration>`<br>`!!guild goodbye duration <duration>`|Updates the server's goodbye auto-delete duration.<br>`duration`: The duration of time after which goodbyes are deleted, or `none` to disable deletion.|
+## Starboard
+Management and stats for the server's custom starboard, where messages are reacted to and put on a board for all to see.
+|Command|Description|
+|---|---|
+|`!!starboard [messageId]`<br>`!!starboard show [messageId]`<br>`!!star [messageId]`<br>`!!star show [messageId]`|Views an existing star.<br>`messageId`: The ID of the star message. If no ID is provided, a random star will be shown. **(optional)**|
+|`!!starboard stats`<br>`!!star stats`|Displays various starboard stats for this server.|
+|`!!starboard emoji <emoji>`<br>`!!star emoji <emoji>`|Updates the server's custom starboard emoji.<br>`emoji`: The emoji you wish to use. The default emoji is ⭐.|
+|`!!starboard emoji`<br>`!!star emoji`|Views the server's current starboard emoji.|
+|`!!starboard channel <channel>`<br>`!!star channel <channel>`|Updates the channel where new stars will be posted.<br>`channel`: The new starboard channel. Can be "disable" to disable the channel.|
+|`!!starboard channel`<br>`!!star channel`|Views the current channel where stars are posted.|
+|`!!starboard minimum <count>`<br>`!!star minimum <count>`|Updates the minimum required stars for a message to reach the starboard.<br>`count`: The new minimum amount of stars. The default is 3.|
+|`!!starboard minimum`<br>`!!star minimum`|Views the the current minimum required stars for a message to reach the starboard.|
+|`!!starboard blacklist`<br>`!!star blacklist`|Views the current starboard blacklist.|
+|`!!starboard blacklist add <user...>`<br>`!!star blacklist add <user...>`|Adds a user to the starboard blacklist.<br>`user`: The user you wish to add.|
+|`!!starboard blacklist add <channel>`<br>`!!star blacklist add <channel>`|Adds a channel to the starboard blacklist.<br>`channel`: The channel you wish to add.|
+|`!!starboard blacklist remove <member...>`<br>`!!star blacklist remove <member...>`|Removes a user from the starboard blacklist.<br>`member`: The user you wish to remove.|
+|`!!starboard blacklist remove <channel>`<br>`!!star blacklist remove <channel>`|Removes a channel from the starboard blacklist.<br>`channel`: The channel you wish to remove.|
+## Suggestions
+Management and creation of server suggestions.
+|Command|Description|
+|---|---|
+|`!!suggestions list [page]`<br>`!!suggestion list [page]`|Lists all suggestions created on this server, sorted by newest first.<br>`page`: The page you wish to view. Defaults to page 1. **(optional)**|
+|`!!suggestions <suggestion>`<br>`!!suggestion <suggestion>`|Views a suggestion by ID, as well as its status.<br>`suggestion`: The ID of the suggestion you wish to view.|
+|`!!suggestions create <text...>`<br>`!!suggestions add <text...>`<br>`!!suggestion create <text...>`<br>`!!suggestion add <text...>`|Creates a new server suggestion. Supports a single image upload.<br>`text`: The text detailing your suggestion.|
+|`!!suggestions edit <suggestion> <text...>`<br>`!!suggestion edit <suggestion> <text...>`|Edits your existing suggestion. Does not support image uploads.<br>`suggestion`: The ID of the suggestion you wish to modify.<br>`text`: The edited text for your suggestion.|
+|`!!suggestions remove <suggestion>`<br>`!!suggestions rem <suggestion>`<br>`!!suggestions rm <suggestion>`<br>`!!suggestion remove <suggestion>`<br>`!!suggestion rem <suggestion>`<br>`!!suggestion rm <suggestion>`|Removes an existing suggestion.<br>`suggestion`: The ID of the suggestion you wish to remove.|
+|`!!suggestions approve <suggestion> [reason...]`<br>`!!suggestions deny <suggestion> [reason...]`<br>`!!suggestion approve <suggestion> [reason...]`<br>`!!suggestion deny <suggestion> [reason...]`|Approves or denies an existing suggestion, posting it to the suggestion archive.<br>`suggestion`: The ID of the suggestion you wish to approve or deny.<br>`reason`: The reason for this suggestion's approval or denial. **(optional)**|
+|`!!suggestions channel <newChannel>`<br>`!!suggestion channel <newChannel>`|Updates the channel where server suggestions are posted.<br>`newChannel`: The channel you wish to use as the suggestion channel. Can be "disable" to disable the channel.|
+|`!!suggestions channel`<br>`!!suggestion channel`|Views the server's current suggestion channel.|
+|`!!suggestions archive <newChannel>`<br>`!!suggestion archive <newChannel>`|Updates the channel where server suggestions are archived to.<br>`newChannel`: The channel you wish to use as the suggestion archive. Can be "disable" to disable the channel.|
+|`!!suggestions archive`<br>`!!suggestion archive`|Views the server's current suggestion archive channel.|
+## Tags
+Management and creation of bot tags with custom responses.
+|Command|Description|
+|---|---|
+|`!!tag list`|Lists your personal tags in this server.|
+|`!!tag <tag...>`|Displays an existing tag.<br>`tag`: The name of the tag you wish to display.|
+|`!!tag create <name> [response...]`|Creates a new tag. Supports a single image upload.<br>`name`: The name of the new tag.<br>`response`: The response to the tag. Can only be empty if an image is being uploaded. Can be a JSON embed. **(optional)**|
+|`!!tag info <tag...>`|Views information about an existing tag.<br>`tag`: The name of the tag you wish to view information for.|
+|`!!tag remove <tag...>`<br>`!!tag rem <tag...>`<br>`!!tag rm <tag...>`|Removes an existing tag.<br>`tag`: The name of the tag you wish to remove.|
+|`!!tag search <name...>`|Searches for existing tags with a similar name.<br>`name`: The name of the tag you are searching for.|
+## Users
+Management and information for users in your server.
+|Command|Description|
+|---|---|
+|`!!user [user...]`<br>`!!user info [user...]`<br>`!!u [user...]`<br>`!!u info [user...]`|Displays information for a user in your server.<br>`user`: The user you wish to view information for. Defaults to you if no user is provided. **(optional)**|
+|`!!user <userId>`<br>`!!user info <userId>`<br>`!!u <userId>`<br>`!!u info <userId>`|Displays basic information for any user by ID.<br>`userId`: The ID of the user you wish to view information for.|
+|`!!user id [user...]`<br>`!!u id [user...]`|Quickly displays a user's ID.<br>`user`: The user whose ID you wish to view. Defaults to you if no user is provided. **(optional)**|
+|`!!user avatar [user...]`<br>`!!user av [user...]`<br>`!!u avatar [user...]`<br>`!!u av [user...]`|Displays a user's avatar.<br>`user`: The user whose avatar you wish to view. Defaults to you if no user is provided. **(optional)**|
+|`!!user xp [user...]`<br>`!!u xp [user...]`|Displays XP stats for a user.<br>`user`: The user to view XP stats for. Defaults to you if no user is provided. **(optional)**|
+|`!!user search <input...>`<br>`!!u search <input...>`|Searches for users with a similar name or nickname.<br>`input`: The text to search for.|
+|`!!user searchregex <regex...>`<br>`!!u searchregex <regex...>`|Searches for users matching a specific regular expression.<br>`regex`: The regular expression to search with. Google "regex" if you have no idea what it is.|
+|`!!user nickname [target...]`<br>`!!user nick [target...]`<br>`!!u nickname [target...]`<br>`!!u nick [target...]`|Views a user's nickname.<br>`target`: The user whose nickname you wish to view. Defaults to you if no user is provided. **(optional)**|
+|`!!user nickname set <user> <newNickname...>`<br>`!!user nick set <user> <newNickname...>`<br>`!!u nickname set <user> <newNickname...>`<br>`!!u nick set <user> <newNickname...>`|Updates a user's nickname.<br>`user`: The user whose nickname you wish to update.<br>`newNickname`: The user's new nickname.|
+|`!!user nickname set <newNickname...>`<br>`!!user nick set <newNickname...>`<br>`!!u nickname set <newNickname...>`<br>`!!u nick set <newNickname...>`|Updates your own nickname.<br>`newNickname`: Your new nickname.|
+|`!!user nickname reset <user>`<br>`!!user nickname remove <user>`<br>`!!user nick reset <user>`<br>`!!user nick remove <user>`<br>`!!u nickname reset <user>`<br>`!!u nickname remove <user>`<br>`!!u nick reset <user>`<br>`!!u nick remove <user>`|Removes a user's nickname.<br>`user`: The user whose nickname you wish to remove.|
+|`!!user nickname reset`<br>`!!user nickname remove`<br>`!!user nick reset`<br>`!!user nick remove`<br>`!!u nickname reset`<br>`!!u nickname remove`<br>`!!u nick reset`<br>`!!u nick remove`|Removes your own nickname.|
+## Utility
+Various utlities.
+|Command|Description|
+|---|---|
+|`!!send [text...]`<br>`!!say [text...]`|Sends a message to the current channel as the bot. Supports a single image upload.<br>`text`: The text to say. Can only be empty if an image is being uploaded. Can be a JSON embed. **(optional)**|
+|`!!send <channel> [text...]`<br>`!!say <channel> [text...]`|Sends a message to a channel as the bot. Supports a single image upload.<br>`channel`: The channel to send the message to.<br>`text`: The text to say. Can only be empty if an image is being uploaded. Can be a JSON embed. **(optional)**|
+|`!!edit <channel> <messageId> <text...>`|Edits an existing bot message. Does not support image uploads.<br>`channel`: The channel the message you wish to edit is in.<br>`messageId`: The ID of the message you wish to edit.<br>`text`: The new text to use for the message. Can be a JSON embed.|
+|`!!edit <message> <text...>`|Edits an existing bot message. Does not support image uploads.<br>`message`: The link to the message you wish to edit.<br>`text`: The new text to use for the message. Can be a JSON embed.|
+|`!!deconstruct <channel> <messageId>`|Deconstructs any target message into a JSON embed.<br>`channel`: The channel the message you wish to deconstruct is in.<br>`messageId`: The ID of the message you wish to deconstruct.|
+|`!!deconstruct <message>`|Deconstructs any target message into a JSON embed.<br>`message`: The link to the message you wish to deconstruct.|
+|`!!quote <channel> <messageId>`|Quotes any target message.<br>`channel`: The channel the message you wish to quote is in.<br>`messageId`: The ID of the message you wish to quote.|
+|`!!quote <message>`|Quotes any target message.<br>`message`: The link to the message you wish to quote.|
