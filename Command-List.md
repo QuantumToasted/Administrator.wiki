@@ -18,7 +18,7 @@ Management of text, voice, and category channels in your server.
 |Command|Description|
 |---|---|
 |`!!channel [channel...]`<br>`!!channel info [channel...]`|Provides basic information about a channel in your server.<br>`channel`: The channel you wish to view information for. Defaults to the current text channel if no channel is provided. **(optional)**|
-|`!!channel clone <oldChannel> [newName...]`<br>`!!channel copy <oldChannel> [newName...]`|Clones an existing channel, including its permissions and position.<br>`oldChannel`: The channel you wish to clone.<br>`newName`: The name of the new channel. Defaults to the name of the channel being clone. **(optional)**|
+|`!!channel clone <oldChannel> [newName...]`<br>`!!channel copy <oldChannel> [newName...]`|Clones an existing channel, including its permissions and position.<br>`oldChannel`: The channel you wish to clone.<br>`newName`: The name of the new channel. Defaults to the name of the channel being cloned. **(optional)**|
 |`!!channel rename <channel> <newName...>`|Renames an existing channel.<br>`channel`: The channel you wish to rename.<br>`newName`: The new name of the channel.|
 |`!!channel delete <channel...>`|Deletes an existing channel.<br>`channel`: The channel you wish to delete.|
 |`!!channel slowmode [channel]`|Shows the current slowmode setting, if any, of a specific text channel.<br>`channel`: The channel you wish to view the slowmode for. Defaults to the current channel if no channel is provided. **(optional)**|
@@ -68,7 +68,7 @@ Management of personal text highlights à la IRC.
 |Command|Description|
 |---|---|
 |`!!highlights`<br>`!!highlights list`|If used in a server, lists all your highlights for that server.<br>If used in DMs, lists all highlights across all servers, including global highlights.|
-|`!!highlights add <text...>`|If used in a server, adds a new server highlight.<br>If used in DMs, adds a new highlight for all servers you are in.<br>`text`: The text you wish to highlight you.|
+|`!!highlights add <text...>`<br>`!!highlights create <text...>`|If used in a server, adds a new server highlight.<br>If used in DMs, adds a new highlight for all servers you are in.<br>`text`: The text you wish to highlight you.|
 |`!!highlights remove <text...>`<br>`!!highlights rem <text...>`<br>`!!highlights rm <text...>`|If used in a server, removes an existing server highlight.<br>If used in DMs, removes all highlights across all servers with that text.<br>`text`: The text you wish to no longer highlight you.|
 |`!!highlights remove <highlight>`<br>`!!highlights rem <highlight>`<br>`!!highlights rm <highlight>`|Removes an existing highlight.<br>`highlight`: The ID of the highlight you wish to remove.|
 |`!!highlights clear`|If used in a server, removes all your existing server highlights.<br>If used in DMs, removes all your existing highlights across all servers.|
@@ -157,6 +157,7 @@ Managment of bot punishment cases and punishment-related configuration.
 |`!!punishments <userId> [page]`<br>`!!cases <userId> [page]`|Views all punishment cases on this server for a specific user by ID.<br>`userId`: The ID of the user you wish to view punishment cases for.<br>`page`: The page you wish to view. Defaults to page 1. **(optional)**|
 |`!!punishment <punishment>`<br>`!!case <punishment>`|Views detailed information about a single punishment case.<br>`punishment`: The ID of the punishment you wish to view.|
 |`!!revoke <punishment> [reason...]`|Revokes a punishment case (which has not already been revoked).<br>`punishment`: The ID of the revocable punishment.<br>`reason`: The reason this punishment is being revoked. **(optional)**|
+|`!!reasons <firstPunishment> <secondPunishment> <reason...>`|Adds or updates a reason for one or more punishment cases.<br>`firstPunishment`: The ID of the first punishment you wish to give a reason.<br>`secondPunishment`: The ID of the last punishment you wish to give a reason. All punishments between these two will be modified.<br>`reason`: The new reason for these punishments.|
 |`!!reason <punishment> <reason...>`|Adds or updates a reason for an existing punishment case.<br>`punishment`: The ID of the punishment you wish to update the reason for.<br>`reason`: The new reason for this punishment.|
 |`!!warningpunishment <count>`<br>`!!warnp <count>`|Views automatic punishments given out for warnings.<br>`count`: The warning count you wish to view punishments for.|
 |`!!warningpunishment <count> <type> [duration]`<br>`!!warnp <count> <type> [duration]`|Sets an automatic punishment for a certain number of warnings.<br>`count`: The warning count you wish to set a punishment for.<br>`type`: The punishment type (ban, kick, mute) you wish to be given.<br>`duration`: The duration of the ban or mute that is given. **(optional)**|
@@ -186,8 +187,8 @@ Management and creation of custom server roles.
 |`!!role delete <role...>`|Deletes an existing role.<br>`role`: The role you wish to delete.|
 |`!!role color <role...>`|Views an existing role's color.<br>`role`: The role whose color you wish to view.|
 |`!!role color <role> <color...>`|Updates an existing role's color.<br>`role`: The role whose color you wish to modify.<br>`color`: The new color for the role. Can be `none` or `default` to restore the default color.|
-|`!!role give <user> <role>`<br>`!!role grant <user> <role>`|Gives an existing role to a user.<br>`user`: The user you wish to give a role.<br>`role`: The role you wish to give to the user.|
-|`!!role remove <target> <role>`<br>`!!role revoke <target> <role>`|Removes an existing role from a user.<br>`target`: The user you wish to remove a role from.<br>`role`: The role you wish to remove from the user.|
+|`!!role give <user> <role...>`<br>`!!role grant <user> <role...>`|Gives an existing role to a user.<br>`user`: The user you wish to give a role.<br>`role`: The role you wish to give to the user.|
+|`!!role remove <target> <role...>`<br>`!!role revoke <target> <role...>`|Removes an existing role from a user.<br>`target`: The user you wish to remove a role from.<br>`role`: The role you wish to remove from the user.|
 |`!!role move <target> <direction> <move...>`|Moves an existing role above or below another one.<br>`target`: The role you wish to move.<br>`direction`: The direction (above, below) you wish to move the role.<br>`move`: The role you wish to move the first role above or below.|
 |`!!role rename <target> <newName...>`|Renames an existing role.<br>`target`: The role you wish to rename.<br>`newName`: The new name for the role.|
 |`!!role mention <role...>`|Mentions an existing role in the current channel.<br>If the role is not already able to be mentioned, temporarily makes it able to be mentioned.<br>`role`: The role you wish to mention.|
