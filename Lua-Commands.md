@@ -1,0 +1,2 @@
+## Lua Commands
+Lua commands are a powerful way to extend Administrator's own functionality into truly, fully custom commands for your server. You control everything - the name, description, options, and even what the command physically does! This feature is intended for power users who know what they are doing.
