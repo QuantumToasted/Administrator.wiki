@@ -229,7 +229,7 @@ Emojis have the following structure, with an example variable `emoji`:
 - `emoji.animated`: Whether this emoji animates in chat.
 - `emoji.name`: The name of this emoji.
 - `emoji.roleIds`: An array of role IDs allowed to use this emoji.
-- `emoji.creator`: A user object representing the user that created this emoji, or `nil` if it can't be found.
+- `emoji.creator`: A [user object](#ctxauthor) representing the user that created this emoji, or `nil` if it can't be found.
 - `emoji.managed`: Whether this emoji is managed by an integration, like a bot or third-party service.
 
 #### `ctx.parameters`
