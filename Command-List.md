@@ -1,4 +1,4 @@
-⚠ This section is under construction. This command list IS complete, but is not very well organized.
+⚠ **This section is under construction. This command list IS complete, but is not very well organized.**
 |Command|Description|
 |---|---|
 |`/admin api-key`|Generates a new key for third-party API access.<br>**Required Permissions:** Administrator|
