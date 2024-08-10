@@ -124,4 +124,114 @@ local metadata = {
 </details>
 
 ### The `ctx` Table
-Your command's "context" table, `ctx`, stores various data pertaining to the command, where it was executed, who executed it, and what information was passed to the command, if any. Several methods and properties are available to you, including but not limited to:
+Your command's "context" table, `ctx`, stores various data pertaining to the command, where it was executed, who executed it, and what information was passed to the command, if any. Several methods and properties are available to you.
+
+
+#### `ctx.author`
+The user running the command. All properties on `ctx.author` can be accessed on any methods or properties which return a user, where applicable.
+- `ctx.author.id`: The unique ID of the user.
+- `ctx.author.name`: The unique username of the user.
+- `ctx.author.mention`: The mention of the user as it would appear in chat.
+- `ctx.author.tag`: The user's tag.
+- `ctx.author.discriminator`: The user's classic Discord discriminator, if set.
+- `ctx.author.globalName`: The user's global name, if set.
+- `ctx.author.avatar`: The user's global avatar URL.
+- `ctx.author.bot`: Whether this user is a bot.
+- `ctx.author.member`: Whether this user is a server member (the below properties will evaluate to `nil` if this is false)
+- `ctx.author.roles`: An array of the user's role IDs, if any.
+- `ctx.author.joined`: When the user joined the server (in UTC*). 
+- `ctx.author.nickname`: The user's nickname, or `nil` if they don't have a nickname.
+- `ctx.author.muted`: Whether the user is server muted.
+- `ctx.author.deafened`: Whether the user is server deafened.
+- `ctx.author.boosted`: When the user first started boosting the server (in UTC*), or `nil` if they aren't boosting.
+- `ctx.author.pending`: Whether the user is still pending membership screening/verification.
+- `ctx.author.guildAvatar`: The user's server (guild) avatar, or their global avatar if they don't have one.
+- `ctx.author.timedOutUntil`: When the user is timed out until (in UTC*), or `nil` if they aren't timed out.
+- `ctx.author.permissions`: The user's total calculated server permissions. You can check individual permissions via `hasPermission(permission)` instead.
+- `ctx.author:hasPermission(permission)`: Returns whether the user has a specific permission or permissions set.
+- `ctx.author:setNickname(nickname)`: Updates the user's nickname.
+- `ctx.author:kick(reason)`: Kicks the user out.
+- `ctx.author:ban(reason)`: Bans the user.
+- `ctx.author:grantRole(roleId)`: Grants (gives) the user a role.
+- `ctx.author:revokeRole(roleId)`: Revokes (removes) a role from the user.
+
+#### `ctx.channel`
+The channel the command was run in. All properties on `ctx.channel` can be accessed on any methods or properties which return a channel, where applicable.
+- `ctx.channel.id`: The unique ID for this channel.
+- `ctx.channel.name`: The name for this channel.
+- `ctx.channel.type`: The type of this channel. See `channelTypes` in the [metadata](#metadata) section for a list of possible channel types.
+- `ctx.channel.mention`: The mention for this channel as it would appear in chat.
+- `ctx.channel.position`: The position of this channel, relative to other nearby channels.
+- `ctx.channel:setName(name)`: Attempts to rename the channel.
+- `ctx.channel:lastMessageId`: The most recent message's ID in the channel, or `nil` if it doesn't exist.
+- `ctx.channel.tag`: The channel's tag.
+- `ctx.channel.lastPin`: When a message was most recently pinned (in UTC*), or `nil` if it doesn't exist.
+- `ctx.channel.ageRestricted`: Whether this channel is marked as age restricted (formerly NSFW).
+- `ctx.channel.slowmode`: The slowmode on this channel, in seconds.
+- `ctx.channel.topic`: The topic for this channel, or `nil` if it doesn't exist.
+- `ctx.channel.categoryId`: The unique ID of the category this channel belongs to, or `nil` if it doesn't belong to one.
+- `ctx.channel.news`: Whether this channel is a new channel.
+- `ctx.channel.archiveThreadsAfter`: The span of time after which inactive threads are automatically archived, or `nil` if it doesn't exist.
+- `ctx.channel:setTopic(topic)`: Attempts to set the channel topic.
+- `ctx.channel:delete()`: Attempts to delete the channel.
+- `ctx.channel:sendMessage(msg)`: Sends a message to the channel.
+- `ctx.channel:getMessage(id)`: Returns a message with the specified ID in the channel, or `nil` if it doesn't exist.
+- `ctx.channel.parentId`: If the channel is a thread, the ID of the channel the thread belongs to.
+- `ctx.channel.creatorId`: If the channel is a thread, the ID of the user who created it.
+- `ctx.channel.tags`: If the channel is a forum thread, an array of IDs representing the tags on it.
+- `ctx.channel.memberLimit`: If the channel is a voice channel, the maximum number of members allowed to connect.
+
+
+#### `ctx.guild`
+The guild (server) the command was run in.
+- `ctx.guild.id`: The unique ID for this guild.
+- `ctx.guild.name`: The name for this guild.
+- `ctx.guild.icon`: The icon URL for this guild, or `nil` if it doesn't exist.
+- `ctx.guild.splash` The splash image URL for this guild, or `nil` if it doesn't exist.
+- `ctx.guild.discoverySplash`: The discovery splash image URL for this guild, or `nil` if it doesn't exist.
+- `ctx.guild.ownerId`: The ID of the owner of this guild.
+- `ctx.guild.verificationLevel`: The verification level of this guild.
+- `ctx.guild.notificationLevel`: The notification level of this guild.
+- `ctx.guild.contentFilterLevel`: The content filter level of this guild.
+- `ctx.guild.roles`: An array of roles belonging to this guild.
+- `ctx.guild.emojis`: An array of emojis belonging to this guild.
+- `ctx.guild.features`: An array of strings representing features enabled on this guild.
+- `ctx.guild.systemChannelId`: The ID of the guild's system channel, or `nil` if it doesn't exist.
+- `ctx.guild.rulesChannelId`: The ID of the guild's rules channel, or `nil` if it doesn't exist.
+- `ctx.guild.vanityInviteCode`: The invite code for this guild's vanity invite, or `nil` if it doesn't exist.
+- `ctx.guild.description`: The guild's description, or `nil` if it doesn't exist.
+- `ctx.guild.banner`: The banner image URL for this guild, or `nil` if it doesn't exist.
+- `ctx.guild.boostTier`: The boost tier for this guild.
+- `ctx.guild.boosters`: The number of users boosting this guild.
+- `ctx.guild.updateChannelId`: The ID of the guild's public update channel, or `nil` if it doesn't exist.
+- `ctx.guild.nsfwLevel`: The NSFW (age restriction) level of this guild.
+- `ctx.guild.safetyChannelId`: The ID of the guild's safety alert channel, or `nil` if it doesn't exist.
+- `ctx.guild:banUser(id, reason, pruneDays)`: Bans a user from the server with a reason and a number of days' worth of messages to prune (`nil` or 0-7)
+- `ctx.guild:sendMessage(id, msg)`: Sends a message to a specified channel ID.
+
+#### Roles
+Roles have the following structure, with an example variable `role`:
+- `role.id`: The unique ID of this role.
+- `role.name`: The name of this role.
+- `role.mention`: The mention for this role as it would appear in chat.
+- `role.color`: The HTML hex code for this role.
+- `role.icon`: If a default emoji, the raw emoji string. If an icon image, the URL to that image, or `nil` if it doesn't exist.
+- `role.hoisted`: Whether this role is "hoisted" or shown separately in the member list.
+- `role.position`: The position of this role, relative to other roles.
+- `role.permissions`: The role's total calculated permissions.
+- `role.managed`: Whether this role is managed by an integration, like a bot or third-party service.
+- `role.mentionable`: Whether this role can be directly mentioned in chat to notify its members.
+
+#### Emojis
+Emojis have the following structure, with an example variable `emoji`:
+- `emoji.id`: The unique ID of this emoji.
+- `emoji.tag`: The tag of this emoji.
+- `emoji.animated`: Whether this emoji animates in chat.
+- `emoji.name`: The name of this emoji.
+- `emoji.roleIds`: An array of role IDs allowed to use this emoji.
+- `emoji.creator`: A user object representing the user that created this emoji, or `nil` if it can't be found.
+- `emoji.managed`: Whether this emoji is managed by an integration, like a bot or third-party service.
+
+#### `ctx.parameters`
+The parameters passed to the command with their values, if any.
+- `ctx.parameters.[NAME]`: The `[NAME]` parameter. In the `/echo` example, you could access the value `ctx.parameters.text`.
