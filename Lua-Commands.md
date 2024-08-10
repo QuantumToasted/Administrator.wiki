@@ -271,7 +271,7 @@ To allow Lua commands to, for example, query a remote web API (such as for displ
 |`http.get(url)`|Returns the response content located at `url` as a string, or `nil` if the request fails.|
 
 #### JSON
-To further extend both the [Persistence](#persistence) and [HTTP](#http) libraries, a JSON serialization and deserialization library is provided. This can allow remote web data returned as JSON to be more easily consumed, or to store complex persistent data in a more convenient format.
+To further extend both the [Persistence](#persistence) and [HTTP](#http-requests) libraries, a JSON serialization and deserialization library is provided. This can allow remote web data returned as JSON to be more easily consumed, or to store complex persistent data in a more convenient format.
 |Method|Description|
 |---|---|
 |`json.serialize(value)`|Returns the provided object, array, or value converted into a JSON string.|
