@@ -261,7 +261,7 @@ On top of the `ctx` table, there are also several other features available to as
 Discord permissions are stored in a handy `Permission` Lua table mimicking an [enumeration](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/enum). A full list of Discord permission names can be found on the [official API documentation](https://discord.com/developers/docs/topics/permissions). For example, the "Manage Messages" permission can be expressed as `Permission.MANAGE_MESSAGES`.
 
 #### Emoji Enum
-Emojis can help spice up a command response and make it feel less boring. Similar to [permissions](#permission-enum), most to all emojis can be easily accessed via the `Emoji` Lua table. For most emojis, you can access them via `Emoji.FULL_EMOJI_NAME` (using the name as it appears in Discord), but for any emoji such as 🎱 (`8BALL`) which starts with a non-numeric character, you can index the table as usual, in this case `Emojis["8BALL"]`.
+Emojis can help spice up a command response and make it feel less boring. Similar to [permissions](#permission-enum), most to all emojis can be easily accessed via the `Emoji` Lua table. For most emojis, you can access them via `Emoji.FULL_EMOJI_NAME` (using the name as it appears in Discord), but for any emoji such as 🎱 (`8BALL`) which starts with a non-numeric character, you can index the table as usual, in this case `Emoji["8BALL"]`.
 
 #### Persistence
 To allow Lua commands to store data between executions for long-term storage, an extremely basic persistence library is provided. At the moment, only a single string value can be stored and retrieved, but what you can use the string to store is entirely up to you.
