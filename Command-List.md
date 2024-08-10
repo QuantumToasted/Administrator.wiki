@@ -31,6 +31,7 @@
 |`/emoji rename`|Renames an existing server emoji.<br>**Required Permissions:** Manage Emojis and Stickers|
 |`/emoji delete`|Deletes an existing server emoji.<br>**Required Permissions:** Manage Emojis and Stickers|
 |`/help`|Displays help information related to the bot.|
+|`/mention-command`|Provide's a command's mention to include it in other messages.|
 |`/highlight clear`|Clears all your highlights for this server. If in DMs, clears all global highlights.|
 |`/highlight list`|Lists all your highlights for this server. If in DMs, lists all your global highlights.|
 |`/highlight create`|Creates a new highlight for a server. If in DMs, adds a new global highlight instead.|
