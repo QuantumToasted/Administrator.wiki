@@ -1,4 +1,4 @@
-⚠ This Wiki page is under active construction, and will receive frequent updates as features are added.
+⚠ **This Wiki page is under construction, and will receive frequent updates as features are added.**
 
 Lua commands are a powerful way to extend Administrator's own functionality into truly, fully custom commands for your server. You control everything - the name, description, options, and even what the command physically does!
 
