@@ -282,3 +282,10 @@ To further extend both the [Persistence](#persistence) and [HTTP](#http-requests
 |---|---|
 |`json.serialize(value)`|Returns the provided object, array, or value converted into a JSON string.|
 |`json.deserialize(json)`|Converts the provided JSON string into a Lua table, or `nil` if the deserialization fails.|
+
+#### Random
+Lua provides a helpful [`math.random()`](https://www.lua.org/pil/18.html) method for obtaining a random number. However, for security concerns, `os.time()` is not available in Lua commands, so you can utilize the helper method `now()` for seeding Lua's random number generator like so:
+```lua
+math.randomseed(now())
+-- Now, calls to math.random() will be...random!
+```
