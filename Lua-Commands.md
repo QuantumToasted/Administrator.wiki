@@ -267,7 +267,7 @@ Emojis can help spice up a command response and make it feel less boring. Simila
 To allow Lua commands to store data between executions for long-term storage, an extremely basic persistence library is provided. At the moment, only a single string value can be stored and retrieved, but what you can use the string to store is entirely up to you.
 |Method|Description|
 |---|---|
-|`persistence.get()`|Returns the current value of this command's persistent data as a string.|
+|`persistence.get()`|Returns the current value of this command's persistent data as a string, or `nil` if no data has been set before.|
 |`persistence.set(value)`|Updates the persistent data with the supplied string value, returning a boolean value indicating if the save was successful.|
 
 #### HTTP Requests
