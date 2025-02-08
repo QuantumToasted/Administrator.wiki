@@ -133,7 +133,7 @@ Your command's "context" table, `ctx`, stores various data pertaining to the com
 |`ctx.channel`|A [channel object](#channels) representing the channel this command was used in.|
 |`ctx.guild`|A [guild object](#guilds) representing the guild (server) this command was used in.|
 |`ctx.parameters`|A table containing parameters passed to the command, as well as their values if they were provided.|
-
+|`ctx.path`|A table (array) containing each part of the command path. <br>Example: `/command sub sub1` → `{"command", "sub", "sub1"}` |
 
 #### Users
 Users have the following structure, with an example variable `user`:
